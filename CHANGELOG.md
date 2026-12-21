@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.10](https://github.com/titantf/mysthud/compare/v1.0.9...v1.0.10) (2026-12-21)
+
+
+### Bug Fixes
+
+* MvM Mission Complete result panel showing (Refs [#38](https://github.com/titantf/mysthud/issues/38)) ([ce3b56b](https://github.com/titantf/mysthud/commit/ce3b56b7343a2f238dc3e75237f160185d1e8731))
+* smaller center screen text (Refs [#36](https://github.com/titantf/mysthud/issues/36)) ([a378f92](https://github.com/titantf/mysthud/commit/a378f92d350a009c21ebecac2b5b009df3b8fc48))
+
 ## [1.0.9](https://github.com/titantf/mysthud/compare/v1.0.8...v1.0.9) (2026-12-19)
 
 
