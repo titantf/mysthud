@@ -180,6 +180,12 @@
 		"wide"				"f0"
 		"tall"				"480"
 		"visible"			"0"
+		// mysthud: apply the container's own settings as soon as this file loads.
+		// After a resolution or window size change the hidden container keeps a
+		// pending scheme update. It then runs the moment the victory screen opens
+		// and hides the result panel, leaving only the dark background (#38).
+		// Same effect as running hud_reloadscheme before the mission ends.
+		"IgnoreScheme"		"1"
 	}
 
 	"WaveLossPanel"
@@ -208,7 +214,7 @@
 			"ControlName"	"EditablePanel"
 			"fieldName"		"Background"
 			"xpos"			"c-150"
-			"ypos"			"390"
+			"ypos"			"75"
 			"wide"			"300"
 			"tall"			"21"
 			"autoResize"	"0"
@@ -227,7 +233,7 @@
 			"textAlignment"	"center"
 			"labelText"		"%servermessage%"
 			"xpos"			"c-150"
-			"ypos"			"390"
+			"ypos"			"75"
 			"wide"			"300"
 			"tall"			"20"
 			"visible"		"1"
