@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.11](https://github.com/titantf/mysthud/compare/v1.0.10...v1.0.11) (2026-12-22)
+
+
+### Bug Fixes
+
+* team menu keys match TF2: 1 auto, 2 spectate, 3 BLU, 4 RED (Refs [#39](https://github.com/titantf/mysthud/issues/39)) ([b67f7d2](https://github.com/titantf/mysthud/commit/b67f7d2c6eca45db7f06dd8ba1b213664af41d6b))
+
 ## [1.0.10](https://github.com/titantf/mysthud/compare/v1.0.9...v1.0.10) (2026-12-21)
 
 
