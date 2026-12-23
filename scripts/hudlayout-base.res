@@ -758,12 +758,12 @@
 		"visible"			"0"
 		"enabled"			"1"
 		"xpos"				"c-240"
-		"ypos"				"c90"
+		"ypos"				"c48"		// mysthud: ends above the MvM Credits row (r90), so hints never run into it
 		"wide"				"480"
 		"tall"				"100"
 		"HintSize"			"1"
 		"text_xpos"			"8"
-		"text_ypos"			"8"
+		"text_ypos"			"4"
 		"center_x"			"0"		// center text horizontally
 		"center_y"			"-1"	// align text on the bottom
 	}

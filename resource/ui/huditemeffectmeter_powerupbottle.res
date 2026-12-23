@@ -6,8 +6,8 @@
 		"visible"			"1"
 		"enabled"			"1"
 		"xpos"				"c-190"
-		"ypos"				"r41"
-		"wide"				"100"
+		"ypos"				"r40"		// mysthud: same width and gaps as the Credits (r90) and Missed (r65) rows above
+		"wide"				"110"
 		"tall"				"60"
 		"MeterFG"			"White"
 		"MeterBG"			"TransparentBlack"
@@ -20,7 +20,7 @@
 		"xpos"				"0"
 		"ypos"				"0"
 		"zpos"				"0"
-		"wide"				"100"
+		"wide"				"110"
 		"tall"				"20"
 		"visible"			"1"
 		"enabled"			"1"
@@ -56,7 +56,7 @@
 		"fieldName"			"CanteenLabel"
 		"font"				"HudFontSmall"
 		"fgcolor"			"TanLight"
-		"xpos"				"5"
+		"xpos"				"4"
 		"ypos"				"0"
 		"zpos"				"3"
 		"wide"				"60"
@@ -110,8 +110,8 @@
 	{
 		"ControlName"		"CExLabel"
 		"fieldName"			"ItemEffectMeterCount"
-		"xpos"				"54"
-		"ypos"				"1"
+		"xpos"				"66"
+		"ypos"				"0"
 		"zpos"				"2"
 		"wide"				"40"
 		"tall"				"20"
@@ -123,7 +123,7 @@
 		"textAlignment"		"east"
 		"dulltext"			"0"
 		"brighttext"		"0"
-		"font"				"Cerbetica18"
+		"font"				"MvMCash"
 	}
 
 	"ItemEffectMeterCountShadow"
@@ -139,7 +139,7 @@
 		"enabled"			"1"
 		"labelText"			"%progresscount%"
 		"textAlignment"		"east"
-		"font"				"Cerbetica18"
+		"font"				"MvMCash"
 		"fgcolor"			"Black"
 		"pin_to_sibling"	"ItemEffectMeterCount"
 	}
