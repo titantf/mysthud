@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.13](https://github.com/titantf/mysthud/compare/v1.0.12...v1.0.13) (2026-12-23)
+
+
+### Bug Fixes
+
+* solid KOTH clocks under the MvM wave bar, no raw %names% on the first Mission Complete screen ([e0c851b](https://github.com/titantf/mysthud/commit/e0c851b15638bfd5ca12fe6035003b852f040e94)), closes [#41](https://github.com/titantf/mysthud/issues/41) [#42](https://github.com/titantf/mysthud/issues/42)
+
 ## [1.0.12](https://github.com/titantf/mysthud/compare/v1.0.11...v1.0.12) (2026-12-23)
 
 
