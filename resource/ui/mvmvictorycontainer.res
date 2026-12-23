@@ -123,6 +123,10 @@
 		"tall"				"480"
 		"visible"			"0"
 		"enabled"			"1"
+		// mysthud: load this panel with the HUD, not when it first opens. The game sets the
+		// title and empties the rows before that, so the first Mission Complete screen
+		// showed raw names such as %header% (#42).
+		"IgnoreScheme"		"1"
 	}
 
 	"VictoryPanelMannUp"

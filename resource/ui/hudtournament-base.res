@@ -389,7 +389,7 @@
 		"tall"					"16"
 		"visible"				"1"
 		"enabled"				"1"
-		"fillcolor"				"Blue"
+		"fillcolor"				"BlueSolid"
 
 		"pin_to_sibling"		"MainBG"
 		"pin_corner_to_sibling"	"PIN_TOPLEFT"
@@ -449,7 +449,7 @@
 		"tall"					"16"
 		"visible"				"1"
 		"enabled"				"1"
-		"fillcolor"				"Red"
+		"fillcolor"				"RedSolid"
 
 		"pin_to_sibling"		"HudTournamentBLUEBG"
 		"pin_corner_to_sibling"	"PIN_TOPLEFT"

@@ -1,5 +1,7 @@
 "resource/ui/hudobjectivekothtimepanel.res"
 {
+	// mysthud: the clocks start at 11, right under the MvM wave bar (2 to 10), so the two
+	// never cover each other (#41). The game has no MvM switch for this file.
 	"HudKothTimeStatus"
 	{
 		if_match
@@ -13,10 +15,10 @@
 		"ControlName"		"CTFHudTimeStatus"
 		"fieldName"			"BlueTimer"
 		"xpos"				"0"
-		"ypos"				"0"
+		"ypos"				"11"
 		"zpos"				"10"
 		"wide"				"50"
-		"tall"				"25"
+		"tall"				"18"
 		"visible"			"1"
 		"enabled"			"1"
 
@@ -24,11 +26,12 @@
 		{
 			"proportionaltoparent"	"1"
 			"xpos"					"cs-1.0"
-			"ypos"					"0"
+			"ypos"					"11"
 			"wide"					"26"
+			"tall"					"14"
 			"delta_item_x"			"10"
-			"delta_item_start_y"	"12"
-			"delta_item_end_y"		"50"
+			"delta_item_start_y"	"1"
+			"delta_item_end_y"		"39"
 			"PositiveColor"			"ColorGreen"
 			"NegativeColor"			"ColorRed"
 			"delta_lifetime"		"1.5"
@@ -39,10 +42,10 @@
 		{
 			"ControlName"		"CExLabel"
 			"fieldName"			"TimePanelValue"
-			"font"				"HudFontMediumSecondary"
-			"fgcolor"			"Blue"
+			"font"				"HudFontMedium"
+			"fgcolor"			"BlueSolid"
 			"xpos"				"0"
-			"ypos"				"0"
+			"ypos"				"-5"
 			"zpos"				"3"
 			"wide"				"50"
 			"tall"				"25"
@@ -55,6 +58,7 @@
 			if_match
 			{
 				"font"			"HudFontSmallest"
+				"ypos"			"-11"
 				"wide"			"26"
 				"textAlignment"	"south"
 				"textinsety"	"-2"
@@ -67,10 +71,10 @@
 		"ControlName"		"CTFHudTimeStatus"
 		"fieldName"			"RedTimer"
 		"xpos"				"50"
-		"ypos"				"0"
+		"ypos"				"11"
 		"zpos"				"10"
 		"wide"				"50"
-		"tall"				"25"
+		"tall"				"18"
 		"visible"			"1"
 		"enabled"			"1"
 
@@ -78,11 +82,12 @@
 		{
 			"proportionaltoparent"	"1"
 			"xpos"					"cs0"
-			"ypos"					"0"
+			"ypos"					"11"
 			"wide"					"26"
+			"tall"					"14"
 			"delta_item_x"			"50"
-			"delta_item_start_y"	"12"
-			"delta_item_end_y"		"50"
+			"delta_item_start_y"	"1"
+			"delta_item_end_y"		"39"
 			"PositiveColor"			"ColorGreen"
 			"NegativeColor"			"ColorRed"
 			"delta_lifetime"		"1.5"
@@ -93,10 +98,10 @@
 		{
 			"ControlName"		"CExLabel"
 			"fieldName"			"TimePanelValue"
-			"font"				"HudFontMediumSecondary"
-			"fgcolor"			"Red"
+			"font"				"HudFontMedium"
+			"fgcolor"			"RedSolid"
 			"xpos"				"0"
-			"ypos"				"0"
+			"ypos"				"-5"
 			"zpos"				"3"
 			"wide"				"50"
 			"tall"				"25"
@@ -109,6 +114,7 @@
 			if_match
 			{
 				"font"			"HudFontSmallest"
+				"ypos"			"-11"
 				"wide"			"26"
 				"textAlignment"	"south"
 				"textinsety"	"-2"
@@ -121,7 +127,7 @@
 		"ControlName"		"EditablePanel"
 		"fieldName"			"ActiveTimerBG"
 		"xpos"				"15"
-		"ypos"				"25"
+		"ypos"				"29"
 		"zpos"				"10"
 		"wide"				"50"
 		"tall"				"3"

@@ -197,6 +197,9 @@
 		"wide"				"f0"
 		"tall"				"480"
 		"visible"			"0"
+		// mysthud: same as the Mission Complete panel, for the tips on the first
+		// wave lost screen (#42).
+		"IgnoreScheme"		"1"
 	}
 
 	"ServerChangeMessage"

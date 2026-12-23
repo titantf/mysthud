@@ -21,7 +21,7 @@
 			"tall"			"25"
 			"visible"		"1"
 			"enabled"		"1"
-			"bgcolor_override"	"Blue"
+			"bgcolor_override"	"BlueSolid"
 		}
 		"RedScoreBG"
 		{
@@ -34,7 +34,7 @@
 			"tall"			"25"
 			"visible"		"1"
 			"enabled"		"1"
-			"bgcolor_override"	"Red"
+			"bgcolor_override"	"RedSolid"
 		}
 
 		"BlueTeamLabel"

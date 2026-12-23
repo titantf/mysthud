@@ -62,7 +62,7 @@
 		"textAlignment"			"east"
 		"visible"				"1"
 		"auto_wide_tocontents"	"1"
-		"fgcolor_override"		"Blue"
+		"fgcolor_override"		"BlueSolid"
 
 		"pin_to_sibling"		"TeamScoreBluBG"
 		"pin_corner_to_sibling"	"PIN_TOPRIGHT"
@@ -99,7 +99,7 @@
 		"zpos"					"0"
 		"wide"					"25"
 		"tall"					"25"
-		"fillcolor"				"Blue"
+		"fillcolor"				"BlueSolid"
 
 		"pin_to_sibling"		"CenterAnchor"
 		"pin_corner_to_sibling"	"PIN_TOPRIGHT"
@@ -210,7 +210,7 @@
 		"textinsetx"			"20"
 		"textAlignment"			"west"
 		"visible"				"1"
-		"fgcolor_override"		"Red"
+		"fgcolor_override"		"RedSolid"
 		"auto_wide_tocontents"	"1"
 
 		"pin_to_sibling"		"TeamScoreRedBG"
@@ -248,7 +248,7 @@
 		"zpos"					"0"
 		"wide"					"25"
 		"tall"					"25"
-		"fillcolor"				"Red"
+		"fillcolor"				"RedSolid"
 		"pin_to_sibling"		"CenterAnchor"
 		"pin_corner_to_sibling"	"PIN_TOPLEFT"
 		"pin_to_sibling_corner"	"PIN_TOPLEFT"
