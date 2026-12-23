@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.12](https://github.com/titantf/mysthud/compare/v1.0.11...v1.0.12) (2026-12-23)
+
+
+### Bug Fixes
+
+* MvM Credits, Missed and Power Up rows line up ([0db4766](https://github.com/titantf/mysthud/commit/0db476654726076144bf22eab433188c8ad1062f)), closes [#43](https://github.com/titantf/mysthud/issues/43)
+
 ## [1.0.11](https://github.com/titantf/mysthud/compare/v1.0.10...v1.0.11) (2026-12-22)
 
 
