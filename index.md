@@ -80,12 +80,19 @@ Options are small files in the `#customizations` folder. Move a file into `#cust
 | `classselection-center` | Class selection menu in the middle of the screen | on |
 | `teammenu-center` | Team selection menu in the middle of the screen | on |
 | `hudplayerclass-left` | 3D player model in the bottom left corner | on |
-| `hudplayerhealth-cross` | A cross next to the health number | off |
+| `hudplayerclass-alternate` | 3D player model in rayshud's alternate spot | off |
+| `hudplayerhealth-cross` | A team coloured cross next to the health number | off |
 | `hudplayerhealth-broesel` | Health as a broesel style cross | off |
+| `huddamageaccount-overhealth` | Last damage number above your health | off |
 | `scoreboard-minimal` | Smaller scoreboard, good for 6v6 or Prolander | off |
 | `mainmenuoverride-classic` | rayshud's classic main menu | off |
+| `*-alternate` (three files) | rayshud's alternate game mode picker | off |
 
-Use only one of the two health options at a time. The same list is in [`#customizations/readme.txt`](https://github.com/titantf/mysthud/blob/master/%23customizations/readme.txt).
+Use only one of the two health options at a time, and switch on the three `*-alternate` picker files (`mainmenuplaylistentry`, `matchmakingdashboardplaylist` and `matchmakingplaylist`) together. To write your own option, see [`#customizations/readme.txt`](https://github.com/titantf/mysthud/blob/master/%23customizations/readme.txt).
+
+### Streamer mode
+
+Hides player names, avatars and chat, so you can stream or record without showing who is in the match. Rename the folder `#customizations/_streamermode` to `streamermode` to turn it on, and rename it back to turn it off. It wins over every other option.
 
 ## Colours
 
@@ -111,6 +118,8 @@ Every colour is one line in [`resource/scheme/clientscheme_colors.res`](https://
 - **White theme.** rayshud's cyan is white here, and HUD elements use pure white instead of TF2's dull white.
 - **Options as drop-in files.** You switch them on by moving one file, not by overwriting HUD files.
 - **Boss health bar and match timer gradient** from ToonHUD.
+- **Streamer mode.** Hides names, avatars and chat. You turn it on by renaming one folder.
+- **Mann vs. Machine.** The cash box sits above the ammo with missed money under it, and the balance is bigger. A Done button behind the end of game screen gets you out of a black screen.
 - **Main menu music.** Rock versions of four TF2 menu themes. Delete the `gamestartup` files in `sound/ui` to get the stock music back.
 
 ## Credits
