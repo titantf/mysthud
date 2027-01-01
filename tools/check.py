@@ -206,6 +206,7 @@ def main() -> int:
     fontcheck.check(ROOT, FILES, read, problems)
     layoutcheck.check_layout(FILES, COLLISIONS, problems)
     layoutcheck.check_version(ROOT, FILES, read, problems)
+    layoutcheck.check_mvm_stack(FILES, read, problems)
     for p in problems:
         print("PROBLEM: " + p)
     print(f"{len(FILES)} files checked, {len(problems)} problems")

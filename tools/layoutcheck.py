@@ -3,6 +3,7 @@
   - the HUD folder holds only HUD files, in the folders the game reads: layouts, schemes, fonts,
     materials and sounds.  No programs, scripts or libraries, nothing an anti-cheat could object to
   - file names work on Windows, Linux and Steam Deck alike
+  - the panels at the top of the MvM screen stay below each other
   - the version is one number: version.txt, info.vdf, the main menu label and the release record
 """
 from __future__ import annotations
@@ -115,3 +116,49 @@ def check_version(root: str, files: dict[str, str], parse, problems: list[str]) 
             return
         if released is not None and released != version:
             problems.append(f".release-please-manifest.json: last release is {released}, version.txt says {version}")
+
+
+def check_mvm_stack(files: dict[str, str], parse, problems: list[str]) -> None:
+    """KOTH clocks, wave bar, robot row, boss bar: each starts where the one above has ended (#48)."""
+    ui = "resource/ui/"
+    names = [ui + n + ".res" for n in (
+        "hudobjectivekothtimepanel", "wavestatuspanel", "hudmannvsmachinestatus", "enemycountpanel", "hudbosshealth")]
+    names.append("scripts/hudlayout-base.res")
+    missing = [n for n in names if n not in files]
+    if missing:
+        problems.append(f"MvM top of the screen: {', '.join(missing)} missing")
+        return
+    koth, wave, status, count, boss, layout = (parse(files[n]) for n in names)
+
+    def num(nodes, *keys: str) -> int:
+        value = value_at(nodes, *keys)
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            problems.append(f"MvM top of the screen: {'/'.join(keys)} is {value!r}, not a number")
+            return 0
+
+    def span(nodes, *panel: str) -> tuple[int, int]:
+        top = num(nodes, *panel, "ypos")
+        return top, top + num(nodes, *panel, "tall")
+
+    clocks = [span(koth, *p) for p in (
+        ("BlueTimer",), ("RedTimer",), ("BlueTimer", "if_match"), ("RedTimer", "if_match"), ("ActiveTimerBG",))]
+    bars = [span(wave, p) for p in ("ProgressBar", "ProgressBarBG", "ProgressBarBG2")]
+    tall = num(count, "EnemyCountPanel", "tall")
+    row = num(status, "WaveStatusPanel", "count_ypos")
+    boss_top = num(layout, "HudBossHealth", "health_alive_pos_y") + num(boss, "HealthBarPanel", "ypos")
+    stack = [
+        ("KOTH clocks", min(a for a, _ in clocks), max(b for _, b in clocks)),
+        ("wave bar", min(a for a, _ in bars), max(b for _, b in bars)),
+        ("robot row", row, row + tall),
+        ("boss bar", boss_top, boss_top + num(boss, "HealthBarPanel", "tall")),
+    ]
+    for (above, _, end), (below, start, _) in zip(stack, stack[1:]):
+        if start < end:
+            problems.append(f"MvM top of the screen: {below} starts at {start}, {above} ends at {end}")
+    if row - stack[1][2] > 4:
+        problems.append(f"MvM top of the screen: robot row is {row - stack[1][2]} under the wave bar, 4 at most")
+    # minimal HUD mode: the game puts the row 12 higher
+    if num(status, "WaveStatusPanel", "count_ypos_minmode") - 12 != row:
+        problems.append("MvM top of the screen: count_ypos_minmode must be count_ypos + 12")

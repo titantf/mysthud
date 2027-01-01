@@ -8,7 +8,7 @@
 		"ypos"			"0"
 		"zpos"			"3"
 		"wide"			"20"
-		"tall"			"34"
+		"tall"			"32"
 		"visible"		"0"
 		"enabled"		"1"
 	}

@@ -10,6 +10,12 @@
 		"wide"				"f0"
 		"tall"				"67"
 		"width_spacer"		"0"
+		// mysthud: top to bottom the screen holds the KOTH clocks (to 18), the wave bar (19 to
+		// 27), the robot row (29 to 61), the boss bar (62 to 72).  The game places the row
+		// itself, at count_ypos, and 12 higher in minimal HUD mode (#48).
+		"count_ypos"		"29"
+		"count_ypos_minmode"	"41"
+		"support_label_yOffset"	"18"
 		"visible"			"1"
 		"enabled"			"1"
 	}

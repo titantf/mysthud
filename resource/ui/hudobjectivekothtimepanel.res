@@ -1,7 +1,7 @@
 "resource/ui/hudobjectivekothtimepanel.res"
 {
-	// mysthud: the clocks start at 11, right under the MvM wave bar (2 to 10), so the two
-	// never cover each other (#41). The game has no MvM switch for this file.
+	// mysthud: the clocks end at 18, right above the MvM wave bar (19 to 27), so the two
+	// never cover each other (#41, #48). The game has no MvM switch for this file.
 	"HudKothTimeStatus"
 	{
 		if_match
@@ -15,10 +15,10 @@
 		"ControlName"		"CTFHudTimeStatus"
 		"fieldName"			"BlueTimer"
 		"xpos"				"0"
-		"ypos"				"11"
+		"ypos"				"0"
 		"zpos"				"10"
 		"wide"				"50"
-		"tall"				"18"
+		"tall"				"16"
 		"visible"			"1"
 		"enabled"			"1"
 
@@ -26,7 +26,7 @@
 		{
 			"proportionaltoparent"	"1"
 			"xpos"					"cs-1.0"
-			"ypos"					"11"
+			"ypos"					"1"
 			"wide"					"26"
 			"tall"					"14"
 			"delta_item_x"			"10"
@@ -42,10 +42,10 @@
 		{
 			"ControlName"		"CExLabel"
 			"fieldName"			"TimePanelValue"
-			"font"				"HudFontMedium"
+			"font"				"HudFontMediumSmall"
 			"fgcolor"			"BlueSolid"
 			"xpos"				"0"
-			"ypos"				"-5"
+			"ypos"				"-4"
 			"zpos"				"3"
 			"wide"				"50"
 			"tall"				"25"
@@ -71,10 +71,10 @@
 		"ControlName"		"CTFHudTimeStatus"
 		"fieldName"			"RedTimer"
 		"xpos"				"50"
-		"ypos"				"11"
+		"ypos"				"0"
 		"zpos"				"10"
 		"wide"				"50"
-		"tall"				"18"
+		"tall"				"16"
 		"visible"			"1"
 		"enabled"			"1"
 
@@ -82,7 +82,7 @@
 		{
 			"proportionaltoparent"	"1"
 			"xpos"					"cs0"
-			"ypos"					"11"
+			"ypos"					"1"
 			"wide"					"26"
 			"tall"					"14"
 			"delta_item_x"			"50"
@@ -98,10 +98,10 @@
 		{
 			"ControlName"		"CExLabel"
 			"fieldName"			"TimePanelValue"
-			"font"				"HudFontMedium"
+			"font"				"HudFontMediumSmall"
 			"fgcolor"			"RedSolid"
 			"xpos"				"0"
-			"ypos"				"-5"
+			"ypos"				"-4"
 			"zpos"				"3"
 			"wide"				"50"
 			"tall"				"25"
@@ -127,10 +127,10 @@
 		"ControlName"		"EditablePanel"
 		"fieldName"			"ActiveTimerBG"
 		"xpos"				"15"
-		"ypos"				"29"
+		"ypos"				"16"
 		"zpos"				"10"
 		"wide"				"50"
-		"tall"				"3"
+		"tall"				"2"
 		"visible"			"0"
 		"enabled"			"1"
 		"bgcolor_override"	"TanLight"
