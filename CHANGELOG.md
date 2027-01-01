@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.14](https://github.com/titantf/mysthud/compare/v1.0.13...v1.0.14) (2027-01-01)
+
+
+### Bug Fixes
+
+* MvM wave bar off the top edge, robot row right under it ([a8b50a0](https://github.com/titantf/mysthud/commit/a8b50a0a695f463ec027dd9f04b3db535336ed42)), closes [#48](https://github.com/titantf/mysthud/issues/48)
+
 ## [1.0.13](https://github.com/titantf/mysthud/compare/v1.0.12...v1.0.13) (2026-12-23)
 
 
