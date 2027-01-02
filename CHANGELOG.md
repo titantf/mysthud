@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.15](https://github.com/titantf/mysthud/compare/v1.0.14...v1.0.15) (2027-01-02)
+
+
+### Bug Fixes
+
+* console, server browser and options windows at the game's own text size ([20f14b6](https://github.com/titantf/mysthud/commit/20f14b6201260ba78f8ed77c4d341be33c395632)), closes [#50](https://github.com/titantf/mysthud/issues/50)
+* window font check skips entries that no PC reads ([ea4cdcb](https://github.com/titantf/mysthud/commit/ea4cdcb9d6026e511fa5121f0c48ff246abd9a79)), closes [#50](https://github.com/titantf/mysthud/issues/50)
+
 ## [1.0.14](https://github.com/titantf/mysthud/compare/v1.0.13...v1.0.14) (2027-01-01)
 
 
