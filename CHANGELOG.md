@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/titantf/mysthud/compare/v1.1.0...v1.2.0) (2027-01-02)
+
+
+### Features
+
+* the MvM scoreboard shows a full team of ten ([63e1297](https://github.com/titantf/mysthud/commit/63e12974edca2c586ba87b9290694b2812bb5295)), closes [#55](https://github.com/titantf/mysthud/issues/55)
+
 ## [1.1.0](https://github.com/titantf/mysthud/compare/v1.0.15...v1.1.0) (2027-01-02)
 
 
