@@ -94,6 +94,11 @@
 		"Command"				"cancel"
 		"sound_depressed"		"UI/buttonclick.wav"
 		"sound_released"		"UI/buttonclickrelease.wav"
+		"defaultBgColor_override"	"WindowButton"
+		"armedBgColor_override"		"DarkCyan"
+		"depressedBgColor_override"	"DarkCyan"
+		"border_default"			"WindowButtonBorder"
+		"border_armed"				"WindowButtonBorder"
 	}
 
 	"ConfirmButton"
@@ -120,5 +125,10 @@
 		"Command"				"confirm"
 		"sound_depressed"		"UI/buttonclick.wav"
 		"sound_released"		"UI/buttonclickrelease.wav"
+		"defaultBgColor_override"	"WindowButton"
+		"armedBgColor_override"		"DarkCyan"
+		"depressedBgColor_override"	"DarkCyan"
+		"border_default"			"WindowButtonBorder"
+		"border_armed"				"WindowButtonBorder"
 	}
 }

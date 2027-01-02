@@ -17,6 +17,8 @@
 		"PaintBackgroundType"	"0"
 		"paintbackground"		"1"
 		"bgcolor_override"		"DarkGrey"
+		"paintborder"				"1"
+		"border"					"CyanBorderThick"
 	}
 
 	"TitleLabel"
@@ -80,5 +82,10 @@
 		"Command"			"confirm"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
+		"defaultBgColor_override"	"WindowButton"
+		"armedBgColor_override"		"DarkCyan"
+		"depressedBgColor_override"	"DarkCyan"
+		"border_default"			"WindowButtonBorder"
+		"border_armed"				"WindowButtonBorder"
 	}
 }

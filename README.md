@@ -146,6 +146,8 @@ Each colour is one line in [`resource/scheme/clientscheme_colors.res`](resource/
 | `Ammo In Reserve` | Ammo in reserve | `0 191 255 255` |
 | `Damage Numbers` | Damage you deal | `72 255 255 255` |
 
+The console, server browser, options and loading window take their colours from [`resource/sourcescheme.res`](resource/sourcescheme.res), from `WindowFront` down.
+
 <details>
 <summary><b>For maintainers</b></summary>
 
@@ -155,7 +157,7 @@ rayshud is the upstream. To pull its newest version:
 tools/update-from-rayshud.sh
 ```
 
-It merges rayshud, carries its changes into the `*-base.res` files and rebuilds the options with `tools/customizations.py` (Python 3.10+). It stops before the commit, so the result can be checked in game first. Then `tools/check.py` checks every file the way the game reads it: missing files, wrong upper or lower case in a file name (that only breaks on Linux and Steam Deck), options that change a control the layout does not have, fonts, file layout and the version number. The folders under `resource/ui/#customizations` are rayshud's own variants, kept only as the source for the options.
+It merges rayshud, carries its changes into the `*-base.res` files and rebuilds the options with `tools/customizations.py` (Python 3.10+). It stops before the commit, so the result can be checked in game first. Then `tools/check.py` checks every file the way the game reads it: missing files, wrong upper or lower case in a file name (that only breaks on Linux and Steam Deck), options that change a control the layout does not have, fonts, windows without an edge or with unreadable text, file layout and the version number. The folders under `resource/ui/#customizations` are rayshud's own variants, kept only as the source for the options.
 
 Releases come from the commit messages on `master`. Every push runs `tools/check.py` and builds the zip with `tools/build.py`. A commit named `fix: ...` raises the last number of the version, `feat: ...` the middle one, `feat!: ...` the first. [release-please](https://github.com/googleapis/release-please) keeps a pull request open with the next version and its changelog. Merging it tags `vX.Y.Z` and publishes the release with `mysthud.zip` and its SHA256. Screenshots in `.github/screenshots` are added to the release notes.
 

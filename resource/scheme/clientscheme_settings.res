@@ -99,8 +99,8 @@ Scheme
 
 		Menu.TextColor							"TanLight"
 		Menu.BgColor							"DarkGrey"
-		Menu.ArmedTextColor						"TanDark"
-		Menu.ArmedBgColor						"TanLight"
+		Menu.ArmedTextColor						"TanLight"
+		Menu.ArmedBgColor						"DarkCyan"
 		Menu.TextInset							"6"
 
 		Chat.TypingText							"Orange"
@@ -153,9 +153,9 @@ Scheme
 		SectionedListPanel.OutOfFocusSelectedTextColor	"Orange"
 		SectionedListPanel.OutOfFocusSelectedBgColor	"255 255 255 32"
 
-		Slider.NobColor							"108 108 108 255"
-		Slider.TextColor						"127 140 127 255"
-		Slider.TrackColor						"31 31 31 255"
+		Slider.NobColor							"Gray"
+		Slider.TextColor						"TanLight"
+		Slider.TrackColor						"ColorBlack"
 		Slider.DisabledTextColor1				"117 117 117 255"
 		Slider.DisabledTextColor2				"30 30 30 255"
 
@@ -165,8 +165,8 @@ Scheme
 		TextEntry.DisabledTextColor				"Gray"
 		TextEntry.DisabledBgColor				"Blank"
 		TextEntry.SelectedTextColor				"TanLight"
-		TextEntry.SelectedBgColor				"Gray"
-		TextEntry.OutOfFocusSelectedBgColor		"Blank"
+		TextEntry.SelectedBgColor				"DarkCyan"
+		TextEntry.OutOfFocusSelectedBgColor		"DarkCyanDim"
 		TextEntry.FocusEdgeColor				"Blank"
 
 		ToggleButton.SelectedTextColor			"White"

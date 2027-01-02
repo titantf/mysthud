@@ -70,6 +70,11 @@
 		"Command"			"Close"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
+		"defaultBgColor_override"	"WindowButton"
+		"armedBgColor_override"		"DarkCyan"
+		"depressedBgColor_override"	"DarkCyan"
+		"border_default"			"WindowButtonBorder"
+		"border_armed"				"WindowButtonBorder"
 	}
 
 	"OkButton"
@@ -96,6 +101,11 @@
 		"Command"			"Ok"
 		"sound_depressed"	"UI/buttonclick.wav"
 		"sound_released"	"UI/buttonclickrelease.wav"
+		"defaultBgColor_override"	"WindowButton"
+		"armedBgColor_override"		"DarkCyan"
+		"depressedBgColor_override"	"DarkCyan"
+		"border_default"			"WindowButtonBorder"
+		"border_armed"				"WindowButtonBorder"
 	}
 
 	"PanelListPanel"

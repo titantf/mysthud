@@ -21,6 +21,19 @@ Scheme
 		"DarkCyan"					"53 152 169 255"
 		"DarkCyanDim"				"53 152 169 128"
 
+		// THE GAME'S OWN WINDOWS: console, server browser, options, loading, messages (mysthud#57).
+		// tools/windowcheck.py fails when an edge is invisible or a text can't be read.
+		//---------------------------------------------
+		"WindowFront"				"40 40 40 255"		// the window in front
+		"WindowBack"				"22 22 22 255"		// every other window
+		"WindowEdge"				"100 100 100 255"	// thin line around a window
+		"Field"						"12 12 12 255"		// lists, text fields, checkboxes
+		"Control"					"64 64 64 255"		// buttons, tabs, list headers
+		"ControlEdge"				"116 116 116 255"	// thin line around all of them
+		"ScrollNob"					"120 120 120 255"
+		"DimText"					"185 185 185 255"	// closed tabs, title of a window behind
+		"DisabledText"				"130 130 130 255"
+
 		// BASE COLORS
 		//---------------------------------------------
 	    "TFDarkBrown"               "60 56 53 255"
@@ -58,29 +71,31 @@ Scheme
 	BaseSettings
 	{
 		// scheme-specific colors
-		Border.Bright					"Blank"
-		Border.Dark						"Blank"
-		Border.Selection				"Blank"
-		Border.DarkSolid				"Blank"
+		Border.Bright					"ControlEdge"
+		Border.Dark						"ControlEdge"
+		Border.Selection				"DarkCyan"
+		Border.DarkSolid				"WindowEdge"
 
 		Button.TextColor				"White"
-		Button.BgColor					"Black"
+		Button.BgColor					"Control"
 		Button.ArmedTextColor			"White"
 		Button.ArmedBgColor				"DarkCyan"
 		Button.DepressedTextColor		"White"
 		Button.DepressedBgColor			"DarkCyan"
-		Button.FocusBorderColor			"Blank"
+		Button.SelectedTextColor		"White"
+		Button.SelectedBgColor			"DarkCyanDim"
+		Button.FocusBorderColor			"White"
 
 		CheckButton.TextColor			"DullWhite"
 		CheckButton.SelectedTextColor	"White"
-		CheckButton.BgColor				"Black"
+		CheckButton.BgColor				"Field"
 		CheckButton.HighlightFgColor	"DarkCyan"
 		CheckButton.ArmedBgColor		"Blank"
 		CheckButton.DepressedBgColor	"Blank"
 		CheckButton.Border1  			"Border.Dark"
 		CheckButton.Border2  			"Border.Bright"
 		CheckButton.Check				"White"
-		CheckButton.DisabledBgColor		"Blank"
+		CheckButton.DisabledBgColor		"WindowBack"
 
 		ToggleButton.SelectedTextColor	"White"
 
@@ -93,61 +108,71 @@ Scheme
 		RadioButton.SelectedTextColor	"White"
 		RadioButton.ArmedTextColor		"TFTextMedium"
 
-		Frame.BgColor					"DarkGrey"
-		Frame.OutOfFocusBgColor			"DarkGrey"
+		Frame.BgColor					"WindowFront"
+		Frame.OutOfFocusBgColor			"WindowBack"
 		FrameGrip.Color1				"TFTanMedium"
 		FrameGrip.Color2				"White"
 		FrameTitleButton.FgColor		"White"
+		FrameTitleButton.DisabledFgColor	"DimText"
 		FrameTitleBar.Font				"DefaultLarge"	[!$OSX]
 		FrameTitleBar.TextColor			"Cyan"
-		FrameTitleBar.DisabledTextColor	"DullWhite"
+		FrameTitleBar.DisabledTextColor	"DimText"
 
 		Label.TextDullColor				"DullWhite"
 		Label.TextColor					"White"
 		Label.TextBrightColor			"White"
 		Label.SelectedTextColor			"White"
 		Label.BgColor					"Blank"
-		Label.DisabledFgColor1			"DullWhite"
+		Label.DisabledFgColor1			"DisabledText"
 		Label.DisabledFgColor2			"Blank"
 
 		ListPanel.TextColor					"White"
-		ListPanel.BgColor					"HudBlack"
-		ListPanel.SelectedTextColor			"Black"
-		ListPanel.SelectedBgColor			"White"
-		ListPanel.SelectedOutOfFocusBgColor	"DullWhite"
+		ListPanel.BgColor					"Field"
+		ListPanel.SelectedTextColor			"White"
+		ListPanel.SelectedBgColor			"DarkCyan"
+		ListPanel.SelectedOutOfFocusBgColor	"DarkCyanDim"
 
 		MainMenu.TextColor					"DullWhite"	[!$OSX]
 		MainMenu.ArmedTextColor				"White"		[!$OSX]
 		MainMenu.Inset						"32"
+		ProgressBar.BgColor					"Field"
+		PropertySheet.TextColor				"DimText"
+		PropertySheet.SelectedTextColor		"White"
+		RichText.BgColor					"Field"
 
 		Menu.TextInset						"6"
-		Menu.FgColor						"White"
-		Menu.BgColor						"HudTransparentBlack"
-		Menu.ArmedFgColor					"HudTransparentBlack"
-		Menu.ArmedBgColor					"White"
-		Menu.DividerColor					"Border.Dark"
+		Menu.TextColor						"White"
+		Menu.BgColor						"Field"
+		Menu.ArmedTextColor					"White"
+		Menu.ArmedBgColor					"DarkCyan"
+		Menu.DividerColor					"ControlEdge"
 
 		ScrollBarButton.FgColor				"White"
-		ScrollBarButton.BgColor				"Black"
-		ScrollBarButton.ArmedFgColor		"Black"
-		ScrollBarButton.ArmedBgColor		"White"
-		ScrollBarButton.DepressedFgColor	"Black"
-		ScrollBarButton.DepressedBgColor	"White"
+		ScrollBarButton.BgColor				"Control"
+		ScrollBarButton.ArmedFgColor		"White"
+		ScrollBarButton.ArmedBgColor		"DarkCyan"
+		ScrollBarButton.DepressedFgColor	"White"
+		ScrollBarButton.DepressedBgColor	"DarkCyan"
 
-		ScrollBarSlider.BgColor				"Black"
-		ScrollBarSlider.FgColor				"White"
+		ScrollBarSlider.BgColor				"Field"
+		ScrollBarSlider.FgColor				"ScrollNob"
+		SectionedListPanel.BgColor			"Field"
+		SectionedListPanel.DividerColor		"ControlEdge"
 
-		Slider.NobColor						"TFTanLight"
+		Slider.NobColor						"DimText"
 		Slider.TextColor					"White"
-		Slider.TrackColor					"HudBlack"
-		Slider.DisabledTextColor1			"TFTextMediumDark"
+		Slider.TrackColor					"Field"
+		Slider.DisabledTextColor1			"DisabledText"
 		Slider.DisabledTextColor2			"Blank"
 
 		TextEntry.TextColor					"White"
-		TextEntry.DisabledTextColor	        "DullWhite"
-		TextEntry.SelectedTextColor			"Black"
-		TextEntry.SelectedBgColor			"White"
-		TextEntry.OutOfFocusSelectedBgColor	"DullWhite"
+		TextEntry.BgColor					"Field"
+		TextEntry.DisabledTextColor	        "DisabledText"
+		TextEntry.DisabledBgColor			"Blank"
+		TextEntry.SelectedTextColor			"White"
+		TextEntry.SelectedBgColor			"DarkCyan"
+		TextEntry.OutOfFocusSelectedBgColor	"DarkCyanDim"
+		TreeView.BgColor					"Field"
 	}
 
 	Borders
@@ -159,58 +184,188 @@ Scheme
 		BrowserBorder						DepressedBorder
 		PropertySheetBorder					RaisedBorder
 
+		// A line on all four sides needs square corners: it is not drawn around rounded ones.
 		FrameBorder
 		{
+			"backgroundtype"			"0"
 			Left
 			{
 				"1"
 				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
-				}
-				"2"
-				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
+					"color"					"Border.DarkSolid"
+					"offset"				"0 0"
 				}
 			}
 			Right
 			{
 				"1"
 				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
-				}
-				"2"
-				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
+					"color"					"Border.DarkSolid"
+					"offset"				"0 0"
 				}
 			}
 			Top
 			{
 				"1"
 				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
-				}
-				"2"
-				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
+					"color"					"Border.DarkSolid"
+					"offset"				"0 0"
 				}
 			}
 			Bottom
 			{
 				"1"
 				{
-					"color" 				"Border.DarkSolid"
-					"offset" 				"0 0"
+					"color"					"Border.DarkSolid"
+					"offset"				"0 0"
+				}
+			}
+		}
+
+		SubtleBorder
+		{
+			Left
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+			Right
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+			Top
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+			Bottom
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+		}
+
+		// The console asks for this name, not for ButtonDepressedBorder.
+		DepressedButtonBorder
+		{
+			Left
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+			Right
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+			Top
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+			Bottom
+			{
+				"1"
+				{
+					"color"					"Border.Dark"
+					"offset"				"0 0"
+				}
+			}
+		}
+
+		// The open tab: a blue line on top.
+		TabActiveBorder
+		{
+			Top
+			{
+				"1"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
 				}
 				"2"
 				{
-					"color"					"Border.DarkSolid"
-					"offset" 				"0 0"
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+			}
+		}
+
+		// The button that Enter presses: a blue line around it.
+		ButtonKeyFocusBorder
+		{
+			Left
+			{
+				"1"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+				"2"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+			}
+			Top
+			{
+				"1"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+				"2"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+			}
+			Right
+			{
+				"1"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+				"2"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+			}
+			Bottom
+			{
+				"1"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
+				}
+				"2"
+				{
+					"color"					"Border.Selection"
+					"offset"				"0 0"
 				}
 			}
 		}

@@ -13,6 +13,8 @@
   - fonts: every font file is readable and loaded under its real name (tools/fontcheck.py)
   - layout: only HUD files, in the folders the game reads, with names that work on
     Windows, Linux and Steam Deck (tools/layoutcheck.py)
+  - windows: every window, button, tab and field has an edge, and every text in them can
+    be read (tools/windowcheck.py)
   - version: version.txt, info.vdf and the main menu label show the same number
 
 Exit code 1 when something is wrong.  Needs Python 3.10 or newer.
@@ -28,6 +30,7 @@ sys.path.insert(0, HERE)
 import fontcheck  # noqa: E402
 import layoutcheck  # noqa: E402
 import vdf  # noqa: E402
+import windowcheck  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 OPTIONAL = ("#customizations/_enabled/", "#customizations/streamermode/")
@@ -204,6 +207,7 @@ def main() -> int:
         elif low.endswith(".vmt"):
             check_vmt(path)
     fontcheck.check(ROOT, FILES, read, problems)
+    windowcheck.check(read, problems)
     layoutcheck.check_layout(FILES, COLLISIONS, problems)
     layoutcheck.check_version(ROOT, FILES, read, problems)
     layoutcheck.check_mvm_stack(FILES, read, problems)

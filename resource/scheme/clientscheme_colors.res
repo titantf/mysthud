@@ -13,6 +13,8 @@ Scheme
 		"ColorCyanFade"				"255 255 255 150"
 		"DarkCyan"					"53 152 169 255"
 		"DarkCyanDim"				"53 152 169 128"
+		"WindowButton"				"64 64 64 255"		// buttons of the option and message windows,
+		"WindowButtonEdge"			"116 116 116 255"	// as "Control" and "ControlEdge" in sourcescheme.res
 		"ColorBlue"					"0 0 255 255"
 		"ColorPurple"				"128 0 255 255"
 		"ColorMagenta"				"255 0 255 255"
