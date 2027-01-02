@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/titantf/mysthud/compare/v1.2.1...v1.2.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* space around the text in the hint, notification, training, vote and tip boxes ([2de4718](https://github.com/titantf/mysthud/commit/2de47188aa594ccea4f7ccfc9fdc68bf3faa889a)), closes [#58](https://github.com/titantf/mysthud/issues/58)
+
 ## [1.2.1](https://github.com/titantf/mysthud/compare/v1.2.0...v1.2.1) (2027-01-02)
 
 
