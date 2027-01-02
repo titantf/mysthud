@@ -33,7 +33,8 @@ WINDOW_FONTS_WINDOWS = {
     "default": 16, "defaultbold": 16, "defaultunderline": 16, "defaultsmall": 12,
     "uibold": 12, "consoletext": 10,
 }
-OTHER_SYSTEMS = ("[$linux]", "[$osx]", "[$posix]", "[$x360]", "[disabled]")
+OTHER_SYSTEMS = {"[$linux]", "[$osx]", "[$posix]"}
+NEVER_READ = {"[$x360]", "[disabled]"}  # no PC reads these entries
 
 
 class FontError(Exception):
@@ -155,9 +156,11 @@ def check_window_fonts(files: dict[str, str], parse, problems: list[str]) -> Non
                     for c in size.children or []:
                         if c.key.lower() != "tall" or not (c.value or "").isdigit():
                             continue
-                        other = (c.cond or size.cond or font.cond or "").lower() in OTHER_SYSTEMS
+                        conds = {(n.cond or "").lower() for n in (font, size, c)}
+                        if conds & NEVER_READ:
+                            continue
                         limit = WINDOW_FONTS[name]
-                        if not other:
+                        if not conds & OTHER_SYSTEMS:
                             limit = WINDOW_FONTS_WINDOWS.get(name, limit)
                         if int(c.value) > limit:
                             problems.append(f"{files[low]}: font {font.key} is {c.value} high, the game's own is "
