@@ -25,6 +25,12 @@
 
 mysthud is a clean white HUD for Team Fortress 2, built on [rayshud](https://github.com/raysfire/rayshud). It keeps rayshud's layout, swaps its cyan for white, and adds the best parts of other HUDs.
 
+<p align="center">
+  <img src=".github/screenshots/match-in-1.0.9.png" alt="A Capture the Flag round: health, ammo, timer and flag score" width="49%">
+  <img src=".github/screenshots/mvm-mission-complete-in-1.0.10.png" alt="The Mission Complete screen of Mann vs. Machine" width="49%">
+</p>
+<p align="center"><sub>In the game: a match (1.0.9) and Mission Complete in Mann vs. Machine (1.0.10)</sub></p>
+
 ## Features
 
 - **White theme.** rayshud's cyan becomes white, and HUD elements use pure white instead of TF2's dull white.
@@ -35,6 +41,7 @@ mysthud is a clean white HUD for Team Fortress 2, built on [rayshud](https://git
 - **Countdown.** The casual and competitive countdown number and its shadow move together.
 - **Scoreboard.** Header and info window from the original mysthud.
 - **Menu music.** Rock versions of four TF2 menu themes. Delete the `gamestartup` files in `sound/ui` for the stock music.
+- **Event map screens.** Versus Saxton Hale, the Player Destruction maps, arena_afterlife, arena_lumberyard_event, cp_carrier, koth_krampus and cp_cowerhouse bring their own screens. mysthud styles those too.
 
 ## Install
 
