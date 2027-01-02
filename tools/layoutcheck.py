@@ -5,6 +5,7 @@
   - file names work on Windows, Linux and Steam Deck alike
   - the panels at the top of the MvM screen stay below each other, with the same gap
   - the notification box stays at the bottom center, clear of the meters, the hints and the MvM rows
+  - the MvM scoreboard has room for a full team, and streamer mode keeps its names off the screen
   - the version is one number: version.txt, info.vdf, the main menu label and the release record
 """
 from __future__ import annotations
@@ -193,3 +194,50 @@ def check_mvm_stack(files: dict[str, str], parse, problems: list[str]) -> None:
     hint = span(layout, "HudHintDisplay")[1] - num(layout, "HudHintDisplay", "text_ypos") - 2 * 12
     if box_end > hint:
         problems.append(f"notification box: ends at {box_end}, a hint of two lines starts at {hint}")
+
+
+TEAM = 10  # defenders on a full MvM server: 32 slots, 22 of them robots
+# screen height -> "tall" of the header font (DefaultVerySmall in clientscheme_fonts.res) at that height
+HEADER_FONT = {720: 12, 768: 12, 900: 12, 1080: 14, 1200: 9, 1440: 9, 2160: 9}
+
+
+def check_mvm_scoreboard(files: dict[str, str], parse, problems: list[str]) -> None:
+    """Every player of a full team fits in the MvM player list (#55): the game switches its scrolling off."""
+    board, scores, hide = ("resource/ui/mvmscoreboard-base.res", "resource/ui/scoreboard-base.res",
+                           "streamermode/mvmscoreboard.res")
+    hidden = [files[f] for f in files if f.startswith("#customizations/") and f.endswith(hide)]
+    if board not in files or scores not in files or len(hidden) != 1:
+        problems.append("MvM scoreboard: a layout file or the streamer mode file is missing")
+        return
+    nodes, stats = parse(files[board]), parse(files[scores])
+
+    def num(source, *keys: str) -> int:
+        value = value_at(source, *keys)
+        try:
+            return 240 + int(value[1:]) if value[:1] == "c" else int(value)
+        except (TypeError, ValueError):
+            problems.append(f"MvM scoreboard: {'/'.join(keys)} is {value!r}, not a number")
+            return 0
+
+    top, tall = num(nodes, "MvMPlayerList", "ypos"), num(nodes, "MvMPlayerList", "tall")
+    row = num(nodes, "MvMPlayerList", "linespacing")
+    for screen, font in HEADER_FONT.items():
+        scale = screen / 480
+        # the game starts 5 pixels down, and its header is the font and 7 pixels
+        need = 5 + int(font * scale) + 7 + TEAM * int(row * scale)
+        if need > int(tall * scale):
+            problems.append(f"MvM scoreboard: {TEAM} players need {need} pixels at {screen}p, the list has {int(tall * scale)}")
+    credits_end = (num(nodes, "CreditStatsContainer", "ypos") + num(nodes, "CreditStatsContainer", "CreditStatsBG", "ypos")
+                   + num(nodes, "CreditStatsContainer", "CreditStatsBG", "tall"))
+    name = num(nodes, "PopFileLabel", "ypos")
+    name_end = name + num(nodes, "PopFileLabel", "tall")
+    if name < credits_end or num(nodes, "PlayerListBG", "ypos") < name_end or top < name_end:
+        problems.append(f"MvM scoreboard: the credits end at {credits_end}, the mission name is at {name} to {name_end}, "
+                        f"the list starts at {top}: they must not overlap")
+    # your own numbers stand below the list, with about 5 units of air above the digits
+    own = sum(num(stats, *k) for k in (("BlueScoreBG", "ypos"), ("BlueScoreBG", "tall"), ("MainBG", "tall")))
+    own -= num(stats, "LocalPlayerStatsPanel", "tall")
+    if top + tall > own + 5:
+        problems.append(f"MvM scoreboard: the list ends at {top + tall}, your own numbers start at {own + 5}")
+    if num(parse(hidden[0]), "MvMPlayerList", "ypos") < 480:
+        problems.append("MvM scoreboard: streamer mode must keep the list with the names off the screen")

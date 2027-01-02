@@ -68,9 +68,12 @@
 
 		"if_mvm"
 		{
-			"textAlignment"		"center"
-			"xpos"				"0"
-			"ypos"				"0"
+			"textAlignment"			"east"
+			"xpos"					"c5"
+			"ypos"					"216"
+			"wide"					"265"
+			"tall"					"15"
+			"pin_to_sibling"		"mysthud_unpinned"
 		}
 	}
 

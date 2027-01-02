@@ -37,7 +37,7 @@ mysthud is a clean white HUD for Team Fortress 2, built on [rayshud](https://git
 - **Drop-in options.** Switch an option on by moving one file. HUD files are never overwritten, so updates keep your setup.
 - **Streamer mode.** Hides names, avatars and chat. Turn it on by renaming one folder.
 - **Boss health and match timer.** Boss health bar and match timer gradient from ToonHUD.
-- **Mann vs. Machine.** Cash box above the ammo with missed money under it, and a bigger, shadowed balance drawn above other HUD parts. A Done button behind the end of game screen gets you out of a black screen (the fix budhud uses).
+- **Mann vs. Machine.** Cash box above the ammo with missed money under it, and a bigger, shadowed balance drawn above other HUD parts. The scoreboard shows a full team of ten without scrolling. A Done button behind the end of game screen gets you out of a black screen (the fix budhud uses).
 - **Countdown.** The casual and competitive countdown number and its shadow move together.
 - **Scoreboard.** Header and info window from the original mysthud.
 - **Menu music.** Rock versions of four TF2 menu themes. Delete the `gamestartup` files in `sound/ui` for the stock music.

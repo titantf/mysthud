@@ -24,7 +24,7 @@
 		"xpos"				"c-265"
 		"ypos"				"c-30"
 		"wide"				"270"
-		"tall"				"30"
+		"tall"				"24"
 		"fgcolor"			"TanLight"
 	}
 
@@ -41,7 +41,7 @@
 		"ControlName"		"EditablePanel"
 		"fieldName"			"PlayerListBG"
 		"xpos"				"c-270"
-		"ypos"				"244"
+		"ypos"				"234"
 		"zpos"				"-1"
 		"wide"				"540"
 		"tall"				"500"
@@ -56,15 +56,15 @@
 		"ControlName"		"SectionedListPanel"
 		"fieldName"			"MvMPlayerList"
 		"xpos"				"c-260"
-		"ypos"				"248"
+		"ypos"				"235"
 		"wide"				"520"
-		"tall"				"148"
+		"tall"				"184"
 		"pinCorner"			"0"
 		"visible"			"1"
 		"enabled"			"1"
 		"tabPosition"		"0"
 		"autoresize"		"3"
-		"linespacing"		"22"
+		"linespacing"		"16"
 		"textcolor"			"TanLight"
 	}
 
