@@ -63,7 +63,7 @@
 		"ControlName"	"CExLabel"
 		"fieldName"		"ReinforcementsLabel"
 		"xpos"			"0"
-		"ypos"			"50"
+		"ypos"			"42"
 		"wide"			"f0"
 		"tall"			"25"
 		"autoResize"	"0"
@@ -76,7 +76,7 @@
 
 		if_mvm
 		{
-			"ypos"		"90"
+			"ypos"		"97"
 			"font"		"HudFontMediumShadow"
 		}
 	}
@@ -86,7 +86,7 @@
 		"ControlName"	"CExLabel"
 		"fieldName"		"BuyBackLabel"
 		"xpos"			"0"
-		"ypos"			"110"
+		"ypos"			"117"
 		"wide"			"f0"
 		"tall"			"25"
 		"autoResize"	"0"

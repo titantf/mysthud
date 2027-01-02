@@ -147,8 +147,9 @@
 		"visible"			"1"
 		"enabled"			"1"
 		"xpos"				"c-100"
-		"ypos"				"46"
-		"health_alive_pos_y"	"46"
+		"ypos"				"51"
+		"health_alive_pos_y"	"51"
+		"health_dead_pos_y"	"51"	// mysthud: the same place while dead, above the MvM tank row
 		"zpos"				"0"
 		"wide"				"200"
 		"tall"				"50"

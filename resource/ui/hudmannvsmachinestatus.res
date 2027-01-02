@@ -11,10 +11,13 @@
 		"tall"				"67"
 		"width_spacer"		"0"
 		// mysthud: top to bottom the screen holds the KOTH clocks (to 18), the wave bar (19 to
-		// 27), the robot row (29 to 61), the boss bar (62 to 72).  The game places the row
-		// itself, at count_ypos, and 12 higher in minimal HUD mode (#48).
-		"count_ypos"		"29"
-		"count_ypos_minmode"	"41"
+		// 27), the robot row (32 to 62), the boss bar (67 to 77) and the tank row (from 82, 12
+		// each), with 5 between them (#53).  The game places the robot row itself, at count_ypos,
+		// and 12 higher in minimal HUD mode (#48).  It cuts the panel off 12 higher there too.
+		"count_ypos"		"32"
+		"count_ypos_minmode"	"44"
+		"verbose_height_minmode"	"77"
+		"verbose_height_no_numbers_minmode"	"65"
 		"support_label_yOffset"	"18"
 		"visible"			"1"
 		"enabled"			"1"
@@ -38,10 +41,11 @@
 		"ControlName"		"CMvMBossStatusPanel"
 		"fieldName"			"BossStatusPanel"
 		"xpos"				"c-79"
-		"ypos"				"67"
+		"ypos"				"82"
 		"zpos"				"0"
 		"wide"				"200"
 		"tall"				"100"
+		"yOffset"			"0"	// mysthud: no room above the first row
 		"visible"			"1"
 		"enabled"			"1"
 	}
