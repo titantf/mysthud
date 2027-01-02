@@ -15,6 +15,7 @@
     Windows, Linux and Steam Deck (tools/layoutcheck.py)
   - windows: every window, button, tab and field has an edge, and every text in them can
     be read (tools/windowcheck.py)
+  - text boxes: every box with text has space around the text (tools/boxcheck.py)
   - version: version.txt, info.vdf and the main menu label show the same number
 
 Exit code 1 when something is wrong.  Needs Python 3.10 or newer.
@@ -27,6 +28,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import boxcheck  # noqa: E402
 import fontcheck  # noqa: E402
 import layoutcheck  # noqa: E402
 import vdf  # noqa: E402
@@ -211,6 +213,7 @@ def main() -> int:
     layoutcheck.check_layout(FILES, COLLISIONS, problems)
     layoutcheck.check_version(ROOT, FILES, read, problems)
     layoutcheck.check_mvm_stack(FILES, read, problems)
+    boxcheck.check(FILES, read, problems)
     layoutcheck.check_mvm_scoreboard(FILES, read, problems)
     for p in problems:
         print("PROBLEM: " + p)

@@ -349,7 +349,7 @@
 		"ControlName"			"CCurrencyStatusPanel"
 		"fieldName"				"CurrencyStatusPanel"
 		"xpos"					"c-190"
-		"ypos"					"r90"
+		"ypos"					"r77"		// mysthud: below a hint (#58), above the Missed (r52) and canteen (r27) rows
 		"zpos"					"5"		// mysthud: above other HUD panels, so the balance is never covered
 		"wide"					"110"
 		"tall"					"20"
@@ -760,12 +760,12 @@
 		"visible"			"0"
 		"enabled"			"1"
 		"xpos"				"c-240"
-		"ypos"				"c49"		// mysthud: ends above the MvM Credits row (r90), so hints never run into it
+		"ypos"				"c62"		// mysthud: below the notification strip, above the MvM Credits row, also with two lines (#58)
 		"wide"				"480"
 		"tall"				"100"
 		"HintSize"			"1"
 		"text_xpos"			"8"
-		"text_ypos"			"0"
+		"text_ypos"			"4"
 		"center_x"			"0"		// center text horizontally
 		"center_y"			"-1"	// align text on the bottom
 	}

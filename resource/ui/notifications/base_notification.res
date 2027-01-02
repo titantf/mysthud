@@ -2,7 +2,7 @@
 {
 	// mysthud: a dark strip with the icon and the text on one line (#54).  The game makes it as
 	// wide as the text and keeps it centered.  It also puts a team picture on the background:
-	// drawcolor hides that, fillcolor is the strip.  14 high, hudlayout-base.res has the place.
+	// drawcolor hides that, fillcolor is the strip.  18 high, 3 above and below the text (#58), hudlayout-base.res has the place.
 	"Notification_Background"
 	{
 		"ControlName"	"CImagePanel"
@@ -11,7 +11,7 @@
 		"ypos"			"0"
 		"zpos"			"-1"
 		"wide"			"140"
-		"tall"			"14"
+		"tall"			"18"
 		"autoResize"	"0"
 		"pinCorner"		"0"
 		"visible"		"1"
@@ -27,7 +27,7 @@
 		"ControlName"	"CIconPanel"
 		"fieldName"		"Notification_Icon"
 		"xpos"			"7"
-		"ypos"			"1"
+		"ypos"			"3"
 		"wide"			"12"
 		"tall"			"12"
 		"visible"		"1"
@@ -42,7 +42,7 @@
 		"fieldName"		"Notification_Label"
 		"font"			"HudFontSmallest"
 		"xpos"			"30"
-		"ypos"			"1"
+		"ypos"			"3"
 		"wide"			"200"
 		"tall"			"12"
 		"autoResize"	"0"

@@ -233,7 +233,7 @@
 	{
 		"ControlName"	"Label"
 		"fieldName"		"MedigunPanelNameLabel"
-		"xpos"			"50"
+		"xpos"			"54"
 		"ypos"			"0"
 		"zpos"			"3"
 		"wide"			"80"

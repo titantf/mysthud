@@ -6,7 +6,7 @@
 		"visible"			"1"
 		"enabled"			"1"
 		"xpos"				"c-190"
-		"ypos"				"r40"		// mysthud: same width and gaps as the Credits (r90) and Missed (r65) rows above
+		"ypos"				"r27"		// mysthud: same width and gaps as the Credits (r77) and Missed (r52) rows above
 		"wide"				"110"
 		"tall"				"60"
 		"MeterFG"			"White"

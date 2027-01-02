@@ -132,18 +132,21 @@ def check_mvm_stack(files: dict[str, str], parse, problems: list[str]) -> None:
     ui = "resource/ui/"
     names = [ui + n + ".res" for n in (
         "hudobjectivekothtimepanel", "wavestatuspanel", "hudmannvsmachinestatus", "enemycountpanel", "hudbosshealth",
-        "tankstatuspanel", "tankprogressbar", "huditemeffectmeter", "notifications/base_notification")]
+        "tankstatuspanel", "tankprogressbar", "huditemeffectmeter", "notifications/base_notification",
+        "huditemeffectmeter_powerupbottle")]
     names.append("scripts/hudlayout-base.res")
     missing = [n for n in names if n not in files]
     if missing:
         problems.append(f"MvM top of the screen: {', '.join(missing)} missing")
         return
-    koth, wave, status, count, boss, tank_box, tank, meter, note, layout = (parse(files[n]) for n in names)
+    koth, wave, status, count, boss, tank_box, tank, meter, note, bottle, layout = (parse(files[n]) for n in names)
 
     def num(nodes, *keys: str) -> int:
-        """A height: "82" from the top of the screen, "c110" from its center."""
+        """A height: "82" from the top of the screen, "c110" from its center, "r90" from its lower edge."""
         value = value_at(nodes, *keys)
         try:
+            if value[:1] == "r":
+                return 480 - int(value[1:])
             return 240 + int(value[1:]) if value[:1] == "c" else int(value)
         except (TypeError, ValueError):
             problems.append(f"MvM top of the screen: {'/'.join(keys)} is {value!r}, not a number")
@@ -191,9 +194,21 @@ def check_mvm_stack(files: dict[str, str], parse, problems: list[str]) -> None:
     if box < meter_end:
         problems.append(f"notification box: starts at {box}, the item meter above it ends at {meter_end}")
     # hints stand on the lower edge of their panel; the run clock of titan.tf has two lines, 12 each
-    hint = span(layout, "HudHintDisplay")[1] - num(layout, "HudHintDisplay", "text_ypos") - 2 * 12
+    hint_end = span(layout, "HudHintDisplay")[1]
+    hint = hint_end - 2 * num(layout, "HudHintDisplay", "text_ypos") - 2 * 12
     if box_end > hint:
         problems.append(f"notification box: ends at {box_end}, a hint of two lines starts at {hint}")
+    # the MvM rows at the bottom: Credits, Missed, canteens (#58)
+    bottle_top = num(bottle, "HudItemEffectMeter", "ypos")
+    rows = [
+        ("hint box", hint, hint_end), ("Credits row", *span(layout, "CurrencyStatusPanel")),
+        ("Missed row", *span(status, "InWorldCurrencyPanel")),
+        ("canteen row", bottle_top, bottle_top + num(bottle, "PowerupBG", "tall")),
+        ("lower edge of the screen", 480, 480),
+    ]
+    for (above, _, end), (below, start, _) in zip(rows, rows[1:]):
+        if start < end:
+            problems.append(f"MvM bottom of the screen: {below} starts at {start}, {above} ends at {end}")
 
 
 TEAM = 10  # defenders on a full MvM server: 32 slots, 22 of them robots
