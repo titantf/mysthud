@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/titantf/mysthud/compare/v1.2.0...v1.2.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* edges, clear buttons and readable selected rows in the console, server browser, options and message windows ([1e4b35c](https://github.com/titantf/mysthud/commit/1e4b35cebdd33a5d98f5fc3c0d9c6a1c117b5252)), closes [#57](https://github.com/titantf/mysthud/issues/57)
+
 ## [1.2.0](https://github.com/titantf/mysthud/compare/v1.1.0...v1.2.0) (2027-01-02)
 
 
