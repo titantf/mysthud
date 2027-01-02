@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.0](https://github.com/titantf/mysthud/compare/v1.0.15...v1.1.0) (2027-01-02)
+
+
+### Features
+
+* style the screens that event maps bring with them ([750b9cb](https://github.com/titantf/mysthud/commit/750b9cb887f6c4736f149555c61ccd73e41ac819)), closes [#18](https://github.com/titantf/mysthud/issues/18) [#15](https://github.com/titantf/mysthud/issues/15)
+
+
+### Bug Fixes
+
+* even gaps between the wave bar, robot row, boss bar and tank row in MvM ([a324f45](https://github.com/titantf/mysthud/commit/a324f45817ea7c14c9082f683e9f2614385eea09)), closes [#53](https://github.com/titantf/mysthud/issues/53)
+* revives and other notifications show at the bottom center again, on a dark strip ([0fb7c7e](https://github.com/titantf/mysthud/commit/0fb7c7e220d2a59d9819d999bdbf787cb0a6e13f)), closes [#54](https://github.com/titantf/mysthud/issues/54) [#53](https://github.com/titantf/mysthud/issues/53)
+
 ## [1.0.15](https://github.com/titantf/mysthud/compare/v1.0.14...v1.0.15) (2027-01-02)
 
 
