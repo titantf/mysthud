@@ -4,7 +4,7 @@
 {
 	"HudItemEffectMeter"
 	{
-		"ypos"				"c93"
+		"ypos"				"c92"
 		"ypos_minmode"		"c54"
 	}
 }

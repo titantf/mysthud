@@ -3,7 +3,8 @@
   - the HUD folder holds only HUD files, in the folders the game reads: layouts, schemes, fonts,
     materials and sounds.  No programs, scripts or libraries, nothing an anti-cheat could object to
   - file names work on Windows, Linux and Steam Deck alike
-  - the panels at the top of the MvM screen stay below each other
+  - the panels at the top of the MvM screen stay below each other, with the same gap
+  - the notification box stays at the bottom center, clear of the meters, the hints and the MvM rows
   - the version is one number: version.txt, info.vdf, the main menu label and the release record
 """
 from __future__ import annotations
@@ -118,22 +119,31 @@ def check_version(root: str, files: dict[str, str], parse, problems: list[str]) 
             problems.append(f".release-please-manifest.json: last release is {released}, version.txt says {version}")
 
 
+GAP = (5, 6)  # units between the MvM rows (#53)
+TANK_ROWS = 5  # the game shows up to five tank rows, one under the other
+
+
 def check_mvm_stack(files: dict[str, str], parse, problems: list[str]) -> None:
-    """KOTH clocks, wave bar, robot row, boss bar: each starts where the one above has ended (#48)."""
+    """Wave bar, robot row, boss bar, tank row: the same gap between them (#48, #53), the KOTH clocks above.
+
+    The notification box ("Reviving Scout  40 / 75") stays away from them, in its place at the bottom center (#54).
+    """
     ui = "resource/ui/"
     names = [ui + n + ".res" for n in (
-        "hudobjectivekothtimepanel", "wavestatuspanel", "hudmannvsmachinestatus", "enemycountpanel", "hudbosshealth")]
+        "hudobjectivekothtimepanel", "wavestatuspanel", "hudmannvsmachinestatus", "enemycountpanel", "hudbosshealth",
+        "tankstatuspanel", "tankprogressbar", "huditemeffectmeter", "notifications/base_notification")]
     names.append("scripts/hudlayout-base.res")
     missing = [n for n in names if n not in files]
     if missing:
         problems.append(f"MvM top of the screen: {', '.join(missing)} missing")
         return
-    koth, wave, status, count, boss, layout = (parse(files[n]) for n in names)
+    koth, wave, status, count, boss, tank_box, tank, meter, note, layout = (parse(files[n]) for n in names)
 
     def num(nodes, *keys: str) -> int:
+        """A height: "82" from the top of the screen, "c110" from its center."""
         value = value_at(nodes, *keys)
         try:
-            return int(value)
+            return 240 + int(value[1:]) if value[:1] == "c" else int(value)
         except (TypeError, ValueError):
             problems.append(f"MvM top of the screen: {'/'.join(keys)} is {value!r}, not a number")
             return 0
@@ -145,20 +155,41 @@ def check_mvm_stack(files: dict[str, str], parse, problems: list[str]) -> None:
     clocks = [span(koth, *p) for p in (
         ("BlueTimer",), ("RedTimer",), ("BlueTimer", "if_match"), ("RedTimer", "if_match"), ("ActiveTimerBG",))]
     bars = [span(wave, p) for p in ("ProgressBar", "ProgressBarBG", "ProgressBarBG2")]
-    tall = num(count, "EnemyCountPanel", "tall")
+    wave_top, wave_end = min(a for a, _ in bars), max(b for _, b in bars)
+    clock_end = max(b for _, b in clocks)
+    if wave_top < clock_end:
+        problems.append(f"MvM top of the screen: wave bar starts at {wave_top}, KOTH clocks end at {clock_end}")
+
     row = num(status, "WaveStatusPanel", "count_ypos")
     boss_top = num(layout, "HudBossHealth", "health_alive_pos_y") + num(boss, "HealthBarPanel", "ypos")
+    tank_top = num(status, "BossStatusPanel", "ypos") + num(status, "BossStatusPanel", "yOffset")
+    tank_tall = num(tank, "TankProgressBar", "tall")
     stack = [
-        ("KOTH clocks", min(a for a, _ in clocks), max(b for _, b in clocks)),
-        ("wave bar", min(a for a, _ in bars), max(b for _, b in bars)),
-        ("robot row", row, row + tall),
+        ("wave bar", wave_top, wave_end),
+        ("robot row", row, row + num(count, "EnemyCountPanel", "tall")),
         ("boss bar", boss_top, boss_top + num(boss, "HealthBarPanel", "tall")),
+        ("tank row", tank_top, tank_top + tank_tall),
     ]
     for (above, _, end), (below, start, _) in zip(stack, stack[1:]):
-        if start < end:
-            problems.append(f"MvM top of the screen: {below} starts at {start}, {above} ends at {end}")
-    if row - stack[1][2] > 4:
-        problems.append(f"MvM top of the screen: robot row is {row - stack[1][2]} under the wave bar, 4 at most")
+        if not GAP[0] <= start - end <= GAP[1]:
+            problems.append(f"MvM top of the screen: {below} starts at {start}, {above} ends at {end}: "
+                            f"the gap must be {GAP[0]} to {GAP[1]}")
+    if num(layout, "HudBossHealth", "health_dead_pos_y") != num(layout, "HudBossHealth", "health_alive_pos_y"):
+        problems.append("MvM top of the screen: the boss bar moves when the player is dead")
+    if abs(num(tank_box, "Background", "xpos")) < 9999:
+        problems.append("MvM top of the screen: the game's box behind the tank row must stay off the screen")
     # minimal HUD mode: the game puts the row 12 higher
     if num(status, "WaveStatusPanel", "count_ypos_minmode") - 12 != row:
         problems.append("MvM top of the screen: count_ypos_minmode must be count_ypos + 12")
+
+    box, box_end = (num(layout, "NotificationPanel", "ypos") + y for y in span(note, "Notification_Background"))
+    rows_end = tank_top + TANK_ROWS * tank_tall
+    if box < rows_end:
+        problems.append(f"notification box: starts at {box}, the MvM rows at the top end at {rows_end}")
+    meter_end = span(meter, "HudItemEffectMeter")[1]
+    if box < meter_end:
+        problems.append(f"notification box: starts at {box}, the item meter above it ends at {meter_end}")
+    # hints stand on the lower edge of their panel; the run clock of titan.tf has two lines, 12 each
+    hint = span(layout, "HudHintDisplay")[1] - num(layout, "HudHintDisplay", "text_ypos") - 2 * 12
+    if box_end > hint:
+        problems.append(f"notification box: ends at {box_end}, a hint of two lines starts at {hint}")

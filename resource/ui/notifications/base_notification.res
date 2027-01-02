@@ -1,5 +1,8 @@
 "resource/ui/notifications/base_notification.res"
 {
+	// mysthud: a dark strip with the icon and the text on one line (#54).  The game makes it as
+	// wide as the text and keeps it centered.  It also puts a team picture on the background:
+	// drawcolor hides that, fillcolor is the strip.  14 high, hudlayout-base.res has the place.
 	"Notification_Background"
 	{
 		"ControlName"	"CImagePanel"
@@ -8,44 +11,46 @@
 		"ypos"			"0"
 		"zpos"			"-1"
 		"wide"			"140"
-		"tall"			"44"
+		"tall"			"14"
 		"autoResize"	"0"
 		"pinCorner"		"0"
-		"visible"		"0"
-		"enabled"		"0"
-		"image"			"../hud/score_panel_blue_bg"
+		"visible"		"1"
+		"enabled"		"1"
+		"image"			"../hud/notification_black"
 		"scaleImage"	"1"
+		"fillcolor"		"0 0 0 200"
+		"drawcolor"		"0 0 0 0"
 	}
-	
+
 	"Notification_Icon"
 	{
 		"ControlName"	"CIconPanel"
 		"fieldName"		"Notification_Icon"
 		"xpos"			"7"
-		"ypos"			"9"
-		"wide"			"20"
-		"tall"			"20"
+		"ypos"			"1"
+		"wide"			"12"
+		"tall"			"12"
 		"visible"		"1"
 		"enabled"		"1"
 		"scaleImage"	"1"
 		"icon"			"ico_notify_sixty_seconds"
 	}
-	
+
 	"Notification_Label"
 	{
 		"ControlName"	"CExLabel"
 		"fieldName"		"Notification_Label"
-		"font"			"Default"
+		"font"			"HudFontSmallest"
 		"xpos"			"30"
-		"ypos"			"9"
+		"ypos"			"1"
 		"wide"			"200"
-		"tall"			"20"
+		"tall"			"12"
 		"autoResize"	"0"
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
 		"labelText"		"60 seconds until gates open"
-		"textAlignment"	"West"
+		"textAlignment"	"west"
 		"dulltext"		"0"
 		"brighttext"	"0"
 	}

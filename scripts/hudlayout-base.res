@@ -760,12 +760,12 @@
 		"visible"			"0"
 		"enabled"			"1"
 		"xpos"				"c-240"
-		"ypos"				"c48"		// mysthud: ends above the MvM Credits row (r90), so hints never run into it
+		"ypos"				"c49"		// mysthud: ends above the MvM Credits row (r90), so hints never run into it
 		"wide"				"480"
 		"tall"				"100"
 		"HintSize"			"1"
 		"text_xpos"			"8"
-		"text_ypos"			"4"
+		"text_ypos"			"0"
 		"center_x"			"0"		// center text horizontally
 		"center_y"			"-1"	// align text on the bottom
 	}
@@ -1122,7 +1122,7 @@
 		"visible"			"1"
 		"enabled"			"1"
 		"xpos"				"c-320"
-		"ypos"				"70"
+		"ypos"				"c110"		// mysthud: bottom center, between the item meters and the hints (#54)
 		"wide"				"640"
 		"tall"				"100"
 	}

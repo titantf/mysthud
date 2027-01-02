@@ -6,7 +6,7 @@
 		"visible"			"1"
 		"enabled"			"1"
 		"xpos"				"c-60"
-		"ypos"				"c103"
+		"ypos"				"c101"
 		"xpos_minmode"		"c-50"
 		"ypos_minmode"		"c48"
 		"wide"				"120"

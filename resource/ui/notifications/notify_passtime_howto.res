@@ -1,5 +1,6 @@
 "resource/ui/notifications/notify_passtime_howto.res"
 {
+	// mysthud: the look of base_notification.res, for several lines of text (#54).
 	"Notification_Background"
 	{
 		"ControlName"	"CImagePanel"
@@ -7,45 +8,47 @@
 		"xpos"			"0"
 		"ypos"			"0"
 		"zpos"			"-1"
-		"wide"			"0"
-		"tall"			"140"
+		"wide"			"140"
+		"tall"			"86"
 		"autoResize"	"0"
 		"pinCorner"		"0"
-		"visible"		"0"
-		"enabled"		"0"
+		"visible"		"1"
+		"enabled"		"1"
 		"image"			"../hud/notification_black"
 		"scaleImage"	"1"
+		"fillcolor"		"0 0 0 200"
+		"drawcolor"		"0 0 0 0"
 	}
-	
+
 	"Notification_Icon"
 	{
 		"ControlName"	"CIconPanel"
 		"fieldName"		"Notification_Icon"
-		"xpos"			"-5"
-		"ypos"			"45"
-		"wide"			"30"
-		"tall"			"30"
+		"xpos"			"7"
+		"ypos"			"31"
+		"wide"			"24"
+		"tall"			"24"
 		"visible"		"1"
 		"enabled"		"1"
 		"scaleImage"	"1"
 		"icon"			"passtime_ball"
 	}
-	
+
 	"Notification_Label"
 	{
 		"ControlName"	"CExLabel"
 		"fieldName"		"Notification_Label"
-		"font"			"Default"
+		"font"			"HudFontSmallest"
 		"xpos"			"30"
-		"ypos"			"27"
-		"wide"			"0"
-		"tall"			"300"
+		"ypos"			"1"
+		"wide"			"200"
+		"tall"			"84"
 		"autoResize"	"0"
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
 		"labelText"		"#TF_Passtime_HowToPlay"
-		"textAlignment"	"North-West"
+		"textAlignment"	"north-west"
 		"dulltext"		"0"
 		"brighttext"	"0"
 	}
