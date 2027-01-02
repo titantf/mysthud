@@ -275,13 +275,15 @@ Scheme
 				"outline"		"1"
 			}
 		}
+		// Sizes of the game's own file. TF2 enlarges its windows above 1920x1080 by itself, so a
+		// bigger size here is enlarged twice (mysthud#50). tools/fontcheck.py checks them.
 		"Default"
 		{
 			"1"
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana" [$OSX]
-				"tall"			"18" [!$LINUX]
+				"tall"			"16" [!$LINUX]
 				"tall"			"18" [$LINUX]
 				"antialias"		"1"
 				"weight"		"500"
@@ -293,7 +295,7 @@ Scheme
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana Bold" [$POSIX]
-				"tall"			"18" [!$LINUX]
+				"tall"			"16" [!$LINUX]
 				"tall"			"18" [$LINUX]
 				"antialias"		"1"
 				"weight"		"1000"
@@ -305,7 +307,7 @@ Scheme
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana" [$OSX]
-				"tall"			"18" [!$LINUX]
+				"tall"			"16" [!$LINUX]
 				"tall"			"18" [$LINUX]
 				"weight"		"500"
 				"underline"		"1"
@@ -317,7 +319,7 @@ Scheme
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana" [$OSX]
-				"tall"			"15" [!$POSIX]
+				"tall"			"12" [!$POSIX]
 				"tall"			"15" [$POSIX]
 				"antialias"		"1"
 				"weight"		"0"
@@ -329,7 +331,7 @@ Scheme
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana" [$OSX]
-				"tall"			"15"
+				"tall"			"13"
 				"weight"		"0"
 				"dropshadow"	"1"
 			}
@@ -340,7 +342,7 @@ Scheme
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana" [$OSX]
-				"tall"			"13"
+				"tall"			"12"
 				"weight"		"0"
 				"antialias"		"1"
 			}
@@ -351,7 +353,7 @@ Scheme
 			{
 				"name"			"Tahoma" [!$OSX]
 				"name"			"Verdana" [$OSX]
-				"tall"			"19"
+				"tall"			"18"
 				"weight"		"0"
 				"antialias"		"1"
 			}
@@ -402,34 +404,12 @@ Scheme
 
 		"MenuLarge"
 		{
-			"1"	[$OSX]
-			{
-				"name"			"Helvetica Bold"
-				"tall"			"20"
-				"antialias"		"1"
-			}
-			"1"	[$LINUX]
+			"1"
 			{
 				"name"			"Verdana"
-				"tall"			"24"
+				"tall"			"12"
 				"weight"		"600"
 				"antialias"		"1"
-			}
-			"1"	[$WINDOWS]
-			{
-				"name"			"Verdana" 
-				"tall"			"16"
-				"weight"		"600"
-				"antialias"		"1"
-			}
-			"1"	[$X360]
-			{
-				"name"			"Verdana"
-				"tall"			"14"
-				"tall_hidef"	"20"
-				"weight"		"1200"
-				"antialias"		"1"
-				"outline"		"1"
 			}
 		}
 
@@ -501,7 +481,7 @@ Scheme
 				"name"			"Verdana" [$OSX]
 				"tall"			"11" [$OSX]
 				"tall"			"14" [$LINUX]
-				"tall"			"13"
+				"tall"			"10"
 				"weight"		"500"
 				"antialias"		"1"
 			}
@@ -830,7 +810,7 @@ Scheme
 			"1"
 			{
 				"name"			"Tahoma"
-				"tall"			"17"
+				"tall"			"16"
 				"weight"		"0"
 				"range"			"0x0000 0x017F" //	Basic Latin, Latin-1 Supplement, Latin Extended-A
 				"yres"			"480 599"
@@ -838,7 +818,7 @@ Scheme
 			"2"
 			{
 				"name"			"Tahoma"
-				"tall"			"17"
+				"tall"			"16"
 				"weight"		"0"
 				"range"			"0x0000 0x017F" //	Basic Latin, Latin-1 Supplement, Latin Extended-A
 				"yres"			"600 767"
@@ -846,7 +826,7 @@ Scheme
 			"3"
 			{
 				"name"			"Tahoma"
-				"tall"			"17"
+				"tall"			"16"
 				"weight"		"0"
 				"range"			"0x0000 0x017F" //	Basic Latin, Latin-1 Supplement, Latin Extended-A
 				"yres"			"768 1023"
@@ -855,7 +835,7 @@ Scheme
 			"4"
 			{
 				"name"			"Tahoma"
-				"tall"			"20"
+				"tall"			"19"
 				"weight"		"0"
 				"range"			"0x0000 0x017F" //	Basic Latin, Latin-1 Supplement, Latin Extended-A
 				"yres"			"1024 1199"
@@ -864,7 +844,7 @@ Scheme
 			"5"
 			{
 				"name"			"Tahoma"
-				"tall"			"20"
+				"tall"			"19"
 				"weight"		"0"
 				"range"			"0x0000 0x017F" //	Basic Latin, Latin-1 Supplement, Latin Extended-A
 				"yres"			"1200 6000"

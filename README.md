@@ -112,6 +112,16 @@ Options live in `#customizations`. Move a file into `#customizations/_enabled` t
 
 Hides player names, avatars and chat so you can stream or record without showing who is in the match. Rename the folder `#customizations/_streamermode` to `streamermode` to turn it on, rename it back to turn it off. It wins over every other option.
 
+### Window size
+
+TF2 enlarges its own windows (console, server browser, options) on screens above 1920x1080: 1.33 times at 1440p, 2 times at 4K. For windows at their real size, add this line to `tf/cfg/autoexec.cfg` and restart your game:
+
+```
+vgui_ui_scale_factor 0.5
+```
+
+That holds up to 4K. Values in between work too: at 4K, `0.75` makes the windows 1.5 times as big. TF2 does not save this setting, so it has to be in `autoexec.cfg`. The game's default is `1`.
+
 ## Colours
 
 <p align="center">

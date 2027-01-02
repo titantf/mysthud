@@ -98,7 +98,7 @@ Scheme
 		FrameGrip.Color1				"TFTanMedium"
 		FrameGrip.Color2				"White"
 		FrameTitleButton.FgColor		"White"
-		FrameTitleBar.Font				"UiBold"		[!$OSX]
+		FrameTitleBar.Font				"DefaultLarge"	[!$OSX]
 		FrameTitleBar.TextColor			"Cyan"
 		FrameTitleBar.DisabledTextColor	"DullWhite"
 
@@ -297,17 +297,6 @@ Scheme
 				"additive"		"0"
 				"antialias"		"1"
 				"dropshadow"	"1"
-			}
-		}
-
-		"Default" [disabled]
-		{
-			"1"
-			{
-				"name"			"Tahoma"
-				"tall"			"17"
-				"weight"		"500"
-				"antialias" 	"1"
 			}
 		}
 

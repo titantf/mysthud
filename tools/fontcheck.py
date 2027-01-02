@@ -4,6 +4,8 @@
   - a scheme loads it ("CustomFontFiles"), under the family name the font file itself carries:
     the game asks for a font by that name, and a wrong name silently gives the fallback font
   - every font name a scheme uses is a font the HUD loads or one the game or system has
+  - the fonts of the game's own windows are not bigger than the game's: TF2 enlarges those
+    windows above 1920x1080 by itself, so a bigger font is enlarged twice
 """
 from __future__ import annotations
 
@@ -19,6 +21,19 @@ STOCK_FONTS = {
     "helvetica", "helvetica bold", "lucida console", "marlett", "tahoma", "team fortress",
     "tfd", "trebuchet ms", "verdana", "verdana bold", "verdana bold italic", "verdana italic",
 }
+
+# Largest "tall" (Windows, Linux or macOS) of each window font in TF2's own sourceschemebase.res.
+WINDOW_FONTS = {
+    "default": 18, "defaultbold": 18, "defaultunderline": 18, "defaultsmall": 15,
+    "defaultsmalldropshadow": 13, "defaultverysmall": 12, "defaultlarge": 18, "uibold": 15,
+    "menularge": 12, "consoletext": 14, "serverbrowsersmall": 19,
+}
+# The same on Windows, where that is smaller.
+WINDOW_FONTS_WINDOWS = {
+    "default": 16, "defaultbold": 16, "defaultunderline": 16, "defaultsmall": 12,
+    "uibold": 12, "consoletext": 10,
+}
+OTHER_SYSTEMS = ("[$linux]", "[$osx]", "[$posix]", "[$x360]", "[disabled]")
 
 
 class FontError(Exception):
@@ -124,3 +139,26 @@ def check(root: str, files: dict[str, str], parse, problems: list[str]) -> None:
                     for c in size.children or []:
                         if c.key.lower() == "name" and c.children is None and (c.value or "").strip().lower() not in known:
                             problems.append(f'{path}: font {font.key} uses "{c.value}", which no scheme loads and the game does not have')
+    check_window_fonts(files, parse, problems)
+
+
+def check_window_fonts(files: dict[str, str], parse, problems: list[str]) -> None:
+    for low in ("resource/sourceschemebase.res", "resource/sourcescheme.res"):
+        if low not in files:
+            continue
+        for block in scheme_blocks(parse(files[low]), "fonts"):
+            for font in block.children:
+                name = font.key.lower()
+                if name not in WINDOW_FONTS:
+                    continue
+                for size in font.children or []:
+                    for c in size.children or []:
+                        if c.key.lower() != "tall" or not (c.value or "").isdigit():
+                            continue
+                        other = (c.cond or size.cond or font.cond or "").lower() in OTHER_SYSTEMS
+                        limit = WINDOW_FONTS[name]
+                        if not other:
+                            limit = WINDOW_FONTS_WINDOWS.get(name, limit)
+                        if int(c.value) > limit:
+                            problems.append(f"{files[low]}: font {font.key} is {c.value} high, the game's own is "
+                                            f"{limit} and TF2 enlarges it above 1920x1080 by itself")

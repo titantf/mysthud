@@ -40,6 +40,15 @@ To switch it ON : rename the folder "_streamermode" to "streamermode".
 To switch it OFF: rename it back to "_streamermode".
 Then restart the game. Streamer mode wins over every other option.
 
+Smaller game windows at 1440p and 4K
+------------------------------------
+TF2 enlarges its own windows (console, server browser, options) on screens above 1920x1080.
+For windows at their real size, add this line to tf/cfg/autoexec.cfg and restart the game:
+
+  vgui_ui_scale_factor 0.5
+
+It is a game setting, not a file in this folder. The game's default is 1.
+
 How it works
 ------------
 Each file that has options is split in two inside resource/ui:
