@@ -25,6 +25,7 @@ DRAWN = {
 }
 # file, box, texts in it, smallest space at the sides, smallest space above and below.
 # A text that is a child of its box has its place from the box, all others from the same panel.
+# "A/B" is box B inside panel A.
 BOXES = [
     (TRAINING, "HudTrainingMsgBG", ("GoalLabel", "MsgLabel"), 9, 10),
     (VOTE, "VotePassed", ("PassedTitle", "PassedResult"), 10, 8),
@@ -39,7 +40,8 @@ BOXES = [
                           "KillStreakPlayer1Score"), 10, 4),
 ] + [(UI + f, "TooltipPanel", ("TipLabel",), 10, 10) for f in (
     "craftingpanel.res", "matchmakingtooltip-base.res", "tfadvancedoptionsdialog.res",
-    "econ/ducksleaderboardpanel.res", "econ/ducksleaderboards.res", "econ/questlogpanel.res", "econ/questmappanel.res")]
+    "econ/ducksleaderboardpanel.res", "econ/ducksleaderboards.res", "econ/questlogpanel.res")] + [
+    (UI + "econ/questmappanel.res", "QuestMap/TooltipPanel", ("TipLabel",), 10, 10)]
 # notification strips: the game sets the width and the space at the sides itself
 STRIPS = ("base_notification", "notify_golden_wrench", "notify_how_to_control_ghost",
           "notify_how_to_control_kart", "notify_passtime_howto")
@@ -66,8 +68,10 @@ def check(files: dict[str, str], parse, problems: list[str]) -> None:
             space(f"{LAYOUT}: {panel} {key}", num(LAYOUT, panel, key), least)
 
     def inside(path: str, box: str, text: str, child: bool, side: int, height: int) -> None:
-        at = (box, text) if child else (text,)
-        b = [num(path, box, k) for k in ("wide", "tall")] + ([0, 0] if child else [num(path, box, k) for k in ("xpos", "ypos")])
+        level = box.split("/")
+        at = (*level, text) if child else (*level[:-1], text)
+        b = [num(path, *level, k) for k in ("wide", "tall")]
+        b += [0, 0] if child else [num(path, *level, k) for k in ("xpos", "ypos")]
         t = [num(path, *at, k) for k in ("xpos", "ypos", "wide", "tall")]
         if None in b or None in t:
             return
@@ -85,7 +89,7 @@ def check(files: dict[str, str], parse, problems: list[str]) -> None:
             continue
         for text in texts:
             # the tooltips grow with their text, by the game, from the place of the label
-            child = value_at(parse(files[path]), box, text, "fieldName") is not None
+            child = value_at(parse(files[path]), *box.split("/"), text, "fieldName") is not None
             inside(path, box, text, child, side, height)
     for name in STRIPS:
         for text in ("Notification_Icon", "Notification_Label"):

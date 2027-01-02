@@ -156,7 +156,7 @@
 		"xpos"			"0"
 		"ypos"			"0"
 		"zpos"			"100"
-		"wide"			"100"
+		"wide"			"140"
 		"tall"			"50"
 		"visible"		"0"
 		"PaintBackgroundType"	"2"
